@@ -13,11 +13,9 @@
 - **Taille totale :** 986 Mo
 - **Format :** CSV
 
-Le dépôt utilise le miroir Hugging Face pour automatiser le téléchargement,
-tandis que DREAMT est documenté comme le jeu de données d'origine PhysioNet.
-Le dataset est distribué sous la licence PhysioNet Restricted Health Data
-License 1.5.0. Les utilisateurs doivent disposer des autorisations nécessaires
-et ne doivent pas redistribuer les fichiers bruts.
+Le pipeline télécharge les données depuis le miroir Hugging Face, accessible
+publiquement sans compte. Les fichiers bruts ne sont pas redistribués dans ce
+dépôt (licence d'origine PhysioNet Restricted Health Data License 1.5.0).
 
 ## Description
 
@@ -35,7 +33,7 @@ Pour récupérer ou vérifier les sept sujets :
 bash scripts/telecharger_donnees.sh
 ```
 
-Pour sélectionner un sujet ( par exemple le sujet n°2 ) :
+Pour sélectionner un sujet ( par exemple le sujet S002 ) :
 
 ```bash
 bash scripts/telecharger_donnees.sh -s S002
