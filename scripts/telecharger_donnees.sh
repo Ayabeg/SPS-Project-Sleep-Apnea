@@ -1,13 +1,7 @@
 #!/usr/bin/env bash
-# telecharger_donnees.sh
-# Télécharge les fichiers DREAMT (64 Hz) et vérifie leur intégrité (SHA-256).
-# Un fichier déjà présent et intact n'est pas retéléchargé : on peut relancer sans nettoyer.
-# Exemple : bash scripts/telecharger_donnees.sh -s S002 -s S003
 
 set -Eeuo pipefail
 
-# Pin the upstream dataset revision so a mutable branch cannot silently change
-# the source behind the recorded checksums.
 DATASET_REVISION="ab79e53dd135c69da9e70de33503150c3d4cdc57"
 URL_BASE="https://huggingface.co/datasets/bsaenz/dreamt/resolve/$DATASET_REVISION/data_64Hz"
 DOSSIER="data/raw"
@@ -34,14 +28,14 @@ erreur() {
     exit "${2:-1}"
 }
 
-# Supprime le fichier en cours de téléchargement
+# supprime le fichier en cours de téléchargement
 nettoyer() {
     if [ -n "$TEMP" ] && [ -f "$TEMP" ]; then
         rm -f "$TEMP"
     fi
 }
 
-# Renvoie 0 si le fichier correspond à sa somme de référence
+# renvoie 0 si le fichier correspond à sa somme de référence
 verifier() {
     local nom="$1"
     local ligne
@@ -91,7 +85,7 @@ telecharger_sujet() {
     echo "   $nom téléchargé et vérifié"
 }
 
-# Pas de fichier à moitié téléchargé en cas d'interruption
+# pas de fichier à moitié téléchargé en cas d'interruption
 trap nettoyer EXIT
 trap 'echo "Interruption : téléchargement annulé" >&2; nettoyer; exit 130' INT TERM
 
